@@ -1,0 +1,12 @@
+﻿check,value,note
+raw_rows,525,Rows in retail-sales-raw.csv
+exact_duplicate_rows_removed,25,Identical in all 8 fields; first copy kept
+duplicate_order_ids_remaining_after_dedup,0,Distinct rows sharing an order_id would be kept and reviewed
+category_labels_standardised,8,Trimmed spaces and fixed capitalisation (e.g. 'home ' -> 'Home')
+invalid_dates,10,invalid-date' values; rows moved to quarantine_rows.csv
+missing_unit_price,8,Blank unit_price; rows moved to quarantine_rows.csv
+rows_quarantined_total,17,Rows with invalid date and/or missing price (after dedup)
+accepted_rows_clean_csv,483,Rows written to clean_sales.csv
+reconciliation_check,525 = 483 accepted + 17 quarantined + 25 duplicates,Must balance
+returned_orders_in_clean,39,Kept in clean CSV; excluded from net revenue
+net_revenue_valid_non_returned,699180,"sum(quantity x unit_price), returned = 0"
